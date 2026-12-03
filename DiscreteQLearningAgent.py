@@ -44,9 +44,12 @@ class DiscreteQAction(IntEnum):
     GOOD_FAITH_CLAIM = 2
 
 
-NUM_DISCRETE_FEATURES = 10
+NUM_DISCRETE_FEATURES = 11
 NUM_DISCRETE_ACTIONS = len(DiscreteQAction)
 EFFORT_FEATURE_SCALE = 5.0
+# Paper quality is divided by this and clipped to 1, so the tabular bucket
+# edges fall at quality 0.4 / 0.8 / 1.2 / 1.6 (typical papers run ~0.6-1.8).
+QUALITY_FEATURE_SCALE = 2.0
 
 
 def ac_percentile_rank(agent_ac: float, capitals: list[float]) -> float:
@@ -233,8 +236,8 @@ class DiscreteQLearningAgent(HeuristicAgent):
             )
 
     def choose_marketplace_action(self) -> Paper | None:
-        best_paper, best_share, best_ac = self._best_reviewable()
-        features = self._features(best_share, best_ac)
+        best_paper, best_share, best_ac, best_quality = self._best_reviewable()
+        features = self._features(best_share, best_ac, best_quality)
         legal = self._legal_actions(best_paper is not None)
 
         self._learn_transition(features, legal)
@@ -330,7 +333,7 @@ class DiscreteQLearningAgent(HeuristicAgent):
 
     def _best_reviewable(
         self, exclude: Paper | None = None
-    ) -> tuple[Paper | None, float, float]:
+    ) -> tuple[Paper | None, float, float, float]:
         reviewable = [
             paper
             for paper in Agent.all_papers
@@ -339,12 +342,14 @@ class DiscreteQLearningAgent(HeuristicAgent):
             and paper.offered_share(self) > 0.0
         ]
         if not reviewable:
-            return None, 0.0, 0.0
+            return None, 0.0, 0.0, 0.0
         best = max(reviewable, key=self._score_claim)
         share = self._prospective_share(best)
-        return best, share, best.current_ac
+        return best, share, best.current_ac, best.quality
 
-    def _features(self, best_share: float, best_ac: float) -> np.ndarray:
+    def _features(
+        self, best_share: float, best_ac: float, best_quality: float
+    ) -> np.ndarray:
         num_reviewable = sum(
             1
             for paper in Agent.all_papers
@@ -365,6 +370,7 @@ class DiscreteQLearningAgent(HeuristicAgent):
                     1.0,
                 ),
                 reputation_feature(self.peer_review_epsilon_history),
+                min(best_quality / QUALITY_FEATURE_SCALE, 1.0),
             ],
             dtype=np.float64,
         )

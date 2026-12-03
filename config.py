@@ -233,6 +233,26 @@ class SimConfig:
     # ``reputation_bin_edges``; observed agent values run ~0.05--0.4.
     rl_reputation_feature_min: float = 0.02
     rl_reputation_feature_max: float = 0.64
+    # Four-feature discrete RL (FourFeatureRLAgent.py): paper progress, best
+    # offered share, reputation, best paper quality. Progress, share and
+    # quality get ``rl4_buckets`` tabular buckets each; reputation gets
+    # ``rl4_reputation_buckets``. Progress, reputation and quality are split
+    # evenly over their ranges; the share is log10-scaled because offers bunch
+    # at the low end, and "no claimable paper" gets its own share bucket.
+    # Values outside a range clip into the end bucket. Starting points; check
+    # the bucket-use report the scripts print and retune. Retrain after edits.
+    rl4_buckets: int = 8
+    rl4_share_min: float = 0.005
+    rl4_share_max: float = 0.10
+    # Reputation moves 1/(n+1) of the way toward each review's epsilon (bad
+    # faith ~0, good faith ~0.75), so one review shifts it only a few hundredths.
+    # 20 buckets of 0.04 let a good- vs bad-faith choice (~0.07 apart after 10
+    # reviews) usually land in different buckets.
+    rl4_reputation_buckets: int = 20
+    rl4_reputation_min: float = 0.0
+    rl4_reputation_max: float = 0.8
+    rl4_quality_min: float = 0.2
+    rl4_quality_max: float = 2.2
     rl_autoload_policy: bool = True  # auto-load the saved baseline for RL agents
     rl_low_talent_autoload_policy: bool = True  # auto-load low-talent RL policy
     talent_min: float = 0.6         # default talent spread; CLI can widen/narrow it

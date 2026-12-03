@@ -1274,8 +1274,8 @@ class DiscreteQLearningAgentTest(unittest.TestCase):
         Agent.all_papers = [paper]
 
         backend = DiscreteTabularQ()
-        _, best_share, best_ac = reviewer._best_reviewable()
-        features = reviewer._features(best_share, best_ac)
+        _, best_share, best_ac, best_quality = reviewer._best_reviewable()
+        features = reviewer._features(best_share, best_ac, best_quality)
         key = backend._key(features)
         backend.table[key] = np.array([0.0, 10.0, 1.0], dtype=np.float64)
         reviewer.backend = backend
@@ -1326,8 +1326,8 @@ class DiscreteQLearningAgentTest(unittest.TestCase):
         import numpy as np
 
         backend = DiscreteTabularQ()
-        _, best_share, best_ac = reviewer._best_reviewable()
-        features = reviewer._features(best_share, best_ac)
+        _, best_share, best_ac, best_quality = reviewer._best_reviewable()
+        features = reviewer._features(best_share, best_ac, best_quality)
         key = backend._key(features)
         backend.table[key] = np.array([0.0, 0.0, 10.0], dtype=np.float64)
         reviewer.backend = backend
