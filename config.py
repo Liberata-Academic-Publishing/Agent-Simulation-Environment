@@ -139,7 +139,7 @@ class SimConfig:
     # Care Medicine, 2025). Agents not considering this timestep can only write
     # or continue a review they already hold. 1.0 restores the legacy
     # always-available behavior (and consumes no random draws).
-    review_consideration_probability: float = 0.527
+    review_consideration_probability: float = 1.0
     review_effort_per_timestep: float = 1.0     # effort added per review timestep
     writing_effort_per_timestep: float = 1.0    # continuous writing effort per timestep
     min_review_effort_threshold: float = 1.0    # minimum valid review/share effort

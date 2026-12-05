@@ -36,10 +36,11 @@ CLI flags for one-off overrides.
   claiming a review. By default `T_B = 1`, `T_G = 5 * T_B`, and discrete
   manuscript work uses `T_M = 200 * T_B`.
 - **Review consideration gate**: each timestep every agent considers claiming a
-  new review with probability `review_consideration_probability` (default 0.527,
-  paid-review acceptance rate from Critical Care Medicine 2025). Enforced in
+  new review with probability `review_consideration_probability` (default 1.0 =
+  gate off, no RNG draws; set 0.527, the paid-review acceptance rate from
+  Critical Care Medicine 2025, to turn it on). Enforced in
   `Paper.can_start_review`; drawn in `Environment._draw_review_consideration`.
-  `1.0` = legacy (no RNG draws). Legacy tests in `test_simulation.py` run at 1.0.
+  Legacy tests in `test_simulation.py` run at 1.0.
 - **Review reward curve**: by default `review_effort_curve = "sigmoid"` models
   `E = F(T)` with low impact for short reviews, a rise through the good-faith
   region, and saturation for long reviews. Set it to `"log"` to use the older

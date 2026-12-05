@@ -35,11 +35,12 @@ timestep.
 
 **Review consideration (empirical grounding).** At the start of every timestep,
 each agent independently considers taking on a new review with probability
-`review_consideration_probability` (default **0.527**, the share of invited
-reviewers who accepted when offered a $250 payment in the 2025 *Critical Care
-Medicine* paid-review study). Agents not considering that timestep cannot claim a
-paper, but they can still write or continue a review they already hold. Set it to
-`1.0` (or pass `--review-consideration-prob 1.0`) to restore the legacy behavior.
+`review_consideration_probability`. The default is **1.0**, so the gate is off
+and every agent can claim a review every timestep. Set it to `0.527` (or pass
+`--review-consideration-prob 0.527`) to turn the gate on: 0.527 is the share of
+invited reviewers who accepted when offered a $250 payment in the 2025 *Critical
+Care Medicine* paid-review study. Agents not considering that timestep cannot
+claim a paper, but they can still write or continue a review they already hold.
 Per-timestep metrics `review_consideration_rate` and
 `claim_rate_among_considering` are recorded in `history.json`.
 

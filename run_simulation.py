@@ -1137,7 +1137,7 @@ def parse_args(argv=None):
         "--review-consideration-prob", dest="review_consideration_probability",
         type=float, default=SIM.review_consideration_probability, metavar="P",
         help="Per-timestep probability an agent considers claiming a new review "
-             "(default 0.527, paid-review acceptance rate; 1.0 = always).",
+             "(default 1.0 = always; 0.527 = paid-review acceptance rate).",
     )
     parser.add_argument(
         "--gallery-action-limit", dest="gallery_action_limit",

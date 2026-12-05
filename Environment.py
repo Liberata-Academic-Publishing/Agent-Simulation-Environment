@@ -289,8 +289,8 @@ class Environment:
         """Decide which agents are open to claiming a new review this timestep.
 
         Each agent considers reviewing with probability
-        ``review_consideration_probability`` (default 0.527, the acceptance
-        rate under a paid-review offer). Agents not considering cannot start a
+        ``review_consideration_probability`` (default 1.0, always; 0.527 is the
+        acceptance rate under a paid-review offer). Agents not considering cannot start a
         review (``Paper.can_start_review``) but may continue one they hold.
         """
         p = self.review_consideration_probability
