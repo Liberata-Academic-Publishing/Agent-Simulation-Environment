@@ -1,0 +1,54 @@
+test_ac_bucket_edges_and_unique_samples (test_market_dependencies.MarketDependencyTest.test_ac_bucket_edges_and_unique_samples) ... ok
+test_acceptance_exception_cleans_temporary_quote (test_market_dependencies.MarketDependencyTest.test_acceptance_exception_cleans_temporary_quote) ... ok
+test_agent_quote_budget_and_mutable_state_are_not_shared (test_market_dependencies.MarketDependencyTest.test_agent_quote_budget_and_mutable_state_are_not_shared) ... ok
+test_all_decline_no_contract_or_temporary_quote_leak (test_market_dependencies.MarketDependencyTest.test_all_decline_no_contract_or_temporary_quote_leak) ... ok
+test_boolean_is_not_candidate_count (test_market_dependencies.MarketDependencyTest.test_boolean_is_not_candidate_count) ... FAIL
+test_invalid_ac_and_requests_fail (test_market_dependencies.MarketDependencyTest.test_invalid_ac_and_requests_fail) ... ok
+test_invalid_quotes_fail_without_claiming (test_market_dependencies.MarketDependencyTest.test_invalid_quotes_fail_without_claiming) ... ok
+test_legacy_ignores_sampled_config (test_market_dependencies.MarketDependencyTest.test_legacy_ignores_sampled_config) ... ok
+test_market_rng_does_not_consume_global_rng (test_market_dependencies.MarketDependencyTest.test_market_rng_does_not_consume_global_rng) ... ok
+test_no_supply_no_requests_and_empty_population (test_market_dependencies.MarketDependencyTest.test_no_supply_no_requests_and_empty_population) ... ok
+test_nonstandard_tick_never_exceeds_budget (test_market_dependencies.MarketDependencyTest.test_nonstandard_tick_never_exceeds_budget) ... ok
+test_one_quote_change_leaves_other_offers_unchanged (test_market_dependencies.MarketDependencyTest.test_one_quote_change_leaves_other_offers_unchanged) ... ok
+test_rank_depends_on_ac (test_market_dependencies.MarketDependencyTest.test_rank_depends_on_ac) ... ok
+test_rank_depends_on_price (test_market_dependencies.MarketDependencyTest.test_rank_depends_on_price) ... ok
+test_sampled_market_ignores_old_pricing_parameters (test_market_dependencies.MarketDependencyTest.test_sampled_market_ignores_old_pricing_parameters) ... ok
+test_sampling_uniform_across_people_not_buckets (test_market_dependencies.MarketDependencyTest.test_sampling_uniform_across_people_not_buckets) ... ok
+test_talent_history_do_not_directly_change_selection (test_market_dependencies.MarketDependencyTest.test_talent_history_do_not_directly_change_selection) ... ok
+test_tie_breaks_do_not_privilege_first_id (test_market_dependencies.MarketDependencyTest.test_tie_breaks_do_not_privilege_first_id) ... ok
+test_zero_budget_is_valid_config_and_cannot_match (test_market_dependencies.MarketDependencyTest.test_zero_budget_is_valid_config_and_cannot_match) ... ERROR
+
+======================================================================
+ERROR: test_zero_budget_is_valid_config_and_cannot_match (test_market_dependencies.MarketDependencyTest.test_zero_budget_is_valid_config_and_cannot_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\test_market_dependencies.py", line 113, in test_zero_budget_is_valid_config_and_cannot_match
+    env, paper = self.world(config=replace(SIM, market_author_max_share=0))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\test_market_dependencies.py", line 38, in world
+    env = Environment(agents=agents, papers=Agent.all_papers, history=History(),
+                      market_mechanism='sampled_bidding', market_seed=11,
+                      market_config=config or replace(SIM, market_candidate_limit=20), **kwargs)
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\Environment.py", line 187, in __init__
+    self.review_market = ReviewMarketplace(market_config or SIM, self.agents, market_seed)
+                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\ReviewMarketplace.py", line 54, in __init__
+    self._validate()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\ReviewMarketplace.py", line 73, in _validate
+    raise ValueError("default asks and author budgets must be in (0, 1]")
+ValueError: default asks and author budgets must be in (0, 1]
+
+======================================================================
+FAIL: test_boolean_is_not_candidate_count (test_market_dependencies.MarketDependencyTest.test_boolean_is_not_candidate_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\test_market_dependencies.py", line 169, in test_boolean_is_not_candidate_count
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.045s
+
+FAILED (failures=1, errors=1)

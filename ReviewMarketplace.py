@@ -60,7 +60,7 @@ class ReviewMarketplace:
 
     def _validate(self):
         c = self.config
-        if not isinstance(c.market_candidate_limit, int) or c.market_candidate_limit < 1:
+        if type(c.market_candidate_limit) is not int or c.market_candidate_limit < 1:
             raise ValueError("market_candidate_limit must be a positive integer")
         if any(not math.isfinite(x) or x < 0 for x in self.edges):
             raise ValueError("AC bin edges must be finite and nonnegative")
@@ -68,9 +68,10 @@ class ReviewMarketplace:
             raise ValueError("AC bin edges must strictly increase")
         if not math.isfinite(c.market_share_tick) or not 0 < c.market_share_tick <= 1:
             raise ValueError("market_share_tick must be in (0, 1]")
-        for value in (c.market_default_ask_share, c.market_author_max_share):
-            if not math.isfinite(value) or not 0 < value <= 1:
-                raise ValueError("default asks and author budgets must be in (0, 1]")
+        if not math.isfinite(c.market_default_ask_share) or not 0 < c.market_default_ask_share <= 1:
+            raise ValueError("default ask must be in (0, 1]")
+        if not math.isfinite(c.market_author_max_share) or not 0 <= c.market_author_max_share <= 1:
+            raise ValueError("author budget must be in [0, 1]")
         if not math.isfinite(c.market_min_reviewer_ac) or c.market_min_reviewer_ac < 0:
             raise ValueError("minimum reviewer AC must be finite and nonnegative")
 

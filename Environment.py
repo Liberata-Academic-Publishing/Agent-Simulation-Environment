@@ -180,6 +180,8 @@ class Environment:
         self.review_market = None
         if market_mechanism == "sampled_bidding":
             from ReviewMarketplace import ReviewMarketplace
+            if self.unlimited_review_supply:
+                raise ValueError("sampled_bidding does not support synthetic unlimited training supply")
             hooks = ("offer_review_this_step", "accept_review_offer", "choose_market_work_action")
             if any(getattr(type(a), hook) is getattr(Agent, hook)
                    for a in self.agents for hook in hooks):

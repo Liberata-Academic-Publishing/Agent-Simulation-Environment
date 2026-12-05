@@ -72,6 +72,9 @@ CLI flags for one-off overrides.
 - Fixed heuristic/random strategies only in v1; no RL training/adapters yet.
 - Design/parameters: `design_docs/ac_review_market.md`.
 - Tests: `python -m unittest test_review_market`.
+- Dependency checks: `python -m unittest test_market_dependencies`;
+  integration/sensitivity matrix: `python validate_market_dependencies.py`.
+- Variable ledger and validation: `design_docs/market_dependency_validation_2026-12-05.md`.
 - Paired pilot: `python compare_review_markets.py` (no training or archive).
 - `legacy` remains the default/control; original pricing is bypassed in new mode.
 
