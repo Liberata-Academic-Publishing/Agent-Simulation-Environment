@@ -2,7 +2,7 @@
 
 Date: November 10, 2026. Branch: `codex/ac-review-market`.
 This document describes only the single run in this directory. It does not combine
-its results with the earlier multi-seed comparison. Chinese version: `summary_zh.md`.
+its results with the earlier multi-seed comparison. The legacy filename `summary_zh.md` is retained as an English copy for compatibility.
 
 ## 1. Implementation scope and what this run actually tested
 

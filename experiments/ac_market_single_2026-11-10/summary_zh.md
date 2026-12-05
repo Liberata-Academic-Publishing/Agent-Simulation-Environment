@@ -1,126 +1,156 @@
-# AC／报价审稿市场：本轮模拟总结
+# AC-to-price reviewer market: single-run summary
 
-日期：2026-11-10。分支：`codex/ac-review-market`。
-本文件只总结本目录的单轮模拟，不与之前的多种子对照实验混用。
-英文对应版本：`summary_en.md`。
+Date: November 10, 2026. Branch: `codex/ac-review-market`.
+This document describes only the single run in this directory. It does not combine
+its results with the earlier multi-seed comparison. The legacy filename `summary_zh.md` is retained as an English copy for compatibility.
 
-## 1. 实现范围与本轮实际测试的内容
+## 1. Implementation scope and what this run actually tested
 
-市场流程已经实现：审稿人提交报价，作者提出最低 AC 与预算，市场从相应
-AC 分组抽取有限候选人，按 AC／报价排序，审稿人确认接单后锁定成交份额。
-实际审稿继续使用原来的时间预算、努力决策、论文增值和份额结算规则。
+The market workflow is implemented: reviewers submit ownership-share quotes;
+authors specify a minimum reviewer AC and a budget; the market samples a bounded
+set of candidates from AC buckets and ranks eligible candidates by AC divided by
+their quote. A reviewer confirms acceptance before the share is locked. Actual
+reviewing uses the existing labour budget, effort decisions, paper-value model,
+and ownership settlement rules.
 
-但本轮使用的是固定报价策略：所有审稿人始终报价论文所有权的 0.5%。
-因此 AC／报价排名等价于 AC 排名。报价接口存在，不代表动态报价行为已经实现。
+However, this run used a fixed quoting policy: every reviewer always requested
+0.5% of the whole paper. Consequently, AC-to-price ranking was equivalent to
+ranking by AC. Having a quoting interface does not mean that adaptive quoting
+behaviour has been implemented.
 
-本轮检验了固定价格下的抽样、匹配、接单、工作与结算流程；没有检验价格竞争、
-自主调价或连续双向拍卖。不存在 best_ask − 0.01 或 best_bid + 0.01 更新。
+This run tested sampling, matching, acceptance, work and settlement at a fixed
+price. It did not test price competition, autonomous quote adjustment, or a
+continuous double auction. There were no best_ask minus 0.01 or best_bid plus
+0.01 updates.
 
-## 2. 固定参数
+## 2. Fixed parameters
 
-| 项目 | 本轮设置 |
+| Parameter | Setting in this run |
 | --- | --- |
-| 市场机制 | `sampled_bidding` |
-| Agent | 启发式 20 人，随机 20 人 |
-| RL／DQN | 0 人；没有训练 |
-| 时长与种子 | 1000 步；seed=11 |
-| 初始论文 | 每人 10 篇，共 400 篇；初始已积累 AC 为 0 |
-| 审稿人报价 | 每人固定为整篇论文的 0.5% |
-| 作者预算上限 | 整篇论文的 5%，并受现有所有权和论文份额上限约束 |
-| 最低审稿人 AC | 0 |
-| 每篇论文每轮候选上限 | 5 人；自审、预算等过滤可能使实际人数更少 |
-| AC 分桶边界 | 1、10、100、1000；最低与最高区间向外延伸 |
-| 价格单位 | 0.0001，即 0.01 个百分点 |
-| 审稿模式 | 连续模式 |
-| 好信分类门槛 | 审稿努力至少 3；这是模拟分类，不是真实质量认证 |
-| 最低有效审稿努力 | 0；没有新增好信才支付的条件 |
-| 每个审稿／写作工作步的努力增量 | 各为 1 |
-| 审稿增值曲线 | sigmoid |
-| 增值持续方式 | permanent |
-| 发表规则 | threshold：累计 50 个写作努力单位自动发表 |
-| 启发式预测范围 | 30 步 |
-| 随机 agent 挂单概率 | 空闲时每步 0.5 |
+| Market mechanism | `sampled_bidding` |
+| Population | 20 heuristic and 20 random agents |
+| RL / DQN | None; no training |
+| Duration and seed | 1,000 timesteps; seed 11 |
+| Initial papers | 10 per agent, 400 total; zero initially accrued AC |
+| Reviewer quote | Fixed at 0.5% of the whole paper for every reviewer |
+| Author budget | At most 5% of the whole paper, also limited by available ownership and the paper's share cap |
+| Minimum reviewer AC | 0 |
+| Candidate cap | At most 5 per paper per timestep; subsequent eligibility filters can leave fewer |
+| AC bucket boundaries | 1, 10, 100, 1,000; outer buckets extend beyond these boundaries |
+| Price tick | 0.0001 of whole-paper ownership, or 0.01 percentage points |
+| Review paradigm | Continuous |
+| Good-faith classification threshold | At least 3 units of review effort; a simulation label, not verified real-world quality |
+| Minimum valid review effort | 0; no additional requirement that a review be good-faith to receive its share |
+| Effort per review / writing work turn | 1 / 1 |
+| Review uplift curve | Sigmoid |
+| Uplift duration | Permanent |
+| Publication rule | Threshold: publication after 50 cumulative units of writing effort |
+| Heuristic forecast horizon | 30 timesteps |
+| Random-agent offer probability | 0.5 per timestep when idle |
 
-配置还保存了 `paper_effort_mode=quality_scaled` 与 130–170 的目标范围，
-但当前 threshold 发表路径实际以 `continuous_paper_timesteps=50` 判定发表。
-不能把本轮描述成每篇论文必须写作 130–170 步。
+The configuration also records `paper_effort_mode=quality_scaled` and a 130–170
+target range. However, the active threshold publication path uses
+`continuous_paper_timesteps=50` to determine publication. This run should not be
+described as requiring 130–170 writing timesteps per paper.
 
-AC 是市场可观察信号，不是论文份额支付使用的现金。报价是所有权比例，
-不是消耗审稿人已有 AC。原有 talent 仍影响生产与策略估计，但不进入市场排名。
+AC is an observable selection signal, not cash spent to pay for a review. The
+price is an ownership fraction, not a deduction from the reviewer's existing AC.
+Existing talent still affects production and strategy estimates, but does not
+enter the market's ranking rule.
 
-## 3. 哪些量会变化
+## 3. What changed during the simulation
 
-- 审稿人的 AC 随论文收益和持有份额变化；排名使用当轮工作前的 AC 快照。
-- 候选人样本、接单对象、审稿努力、完成时间及好／坏信分类会变化。
-- 启发式 agent 可因具体论文的预期收益不如写作而拒绝订单。
-- 作者的剩余份额、论文收益、已完成审稿数及市场库存会变化。
-- 默认作者申请所有符合条件论文的审稿；虽然支持暂不申请的接口，本轮没有
-  使用学习型或动态释放策略。预算与最低 AC 标准也不自动适应供需。
+- Reviewer AC changed with paper earnings and ownership. Matching used a snapshot
+  taken before work in each timestep.
+- Candidate samples, assignments, effort, completion times and good/bad-faith
+  classifications varied.
+- Heuristic reviewers could reject a particular paper when its expected return
+  was below their writing alternative.
+- Author ownership, paper earnings, completed reviews and available supply varied.
+- Default authors requested reviews for all eligible papers. A withholding
+  interface exists, but this run did not use a learned or adaptive release policy.
+  Budgets and minimum AC requirements did not adapt to supply or demand.
 
-## 4. 结果
+## 4. Results
 
-| 指标 | 结果 |
+| Metric | Result |
 | --- | ---: |
-| 新发表论文 | 703 |
-| 期末论文总数，包含初始论文 | 1103 |
-| 成交／完成审稿 | 1103／1101 |
-| 好信／坏信审稿 | 564／537 |
-| 好信比例 | 51.23% |
-| 写作／审稿时间占比 | 90.54%／9.46% |
-| 期末等待／正在审稿 | 0／2 |
-| 订单分配 Gini／最终资本 Gini | 0.292／0.163 |
-| 接单最多的 20% agent 的订单份额 | 36.63% |
+| Newly published papers | 703 |
+| Final papers, including the initial corpus | 1,103 |
+| Matches / completed reviews | 1,103 / 1,101 |
+| Good-faith / bad-faith reviews | 564 / 537 |
+| Good-faith fraction | 51.23% |
+| Writing / reviewing share of labour turns | 90.54% / 9.46% |
+| Waiting / active reviews at the end | 0 / 2 |
+| Assignment Gini / final capital Gini | 0.292 / 0.163 |
+| Share of assignments received by the busiest 20% of agents | 36.63% |
 
-全部成交平均等待 8.61 步，但主要来自启动时 400 篇论文同时入市：初始论文
-平均等待 23.723 步；703 篇新论文平均等待 0.013 步，最长 1 步。
+Average waiting time across all matches was 8.61 timesteps, largely reflecting
+the 400 papers entering together at startup. Initial papers waited 23.723
+timesteps on average. The 703 new papers waited only 0.013 timesteps on average,
+with a maximum of one timestep.
 
-| 策略组 | 新论文 | 完成审稿 | 好信比例 | 平均审稿努力 | 平均最终 AC |
+| Strategy | New papers | Completed reviews | Good-faith fraction | Mean review effort | Mean final AC |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 启发式 | 340 | 428 | 89.02% | 5.62 | 23,229.14 |
-| 随机 | 363 | 673 | 27.19% | 2.04 | 23,441.84 |
+| Heuristic | 340 | 428 | 89.02% | 5.62 | 23,229.14 |
+| Random | 363 | 673 | 27.19% | 2.04 | 23,441.84 |
 
-新论文列扣除了各组 200 篇初始论文；平均审稿努力只统计完成的审稿。
-每轮的劳动次数、审稿状态、份额守恒、资本记账和候选数量上限均检查通过。
+New-paper counts exclude the 200 initial papers in each group. Mean review effort
+covers completed reviews only. Per-step checks passed for labour counts, review
+state consistency, ownership conservation, capital accounting and candidate limits.
 
-## 5. 数据支持的结论
+## 5. Conclusions supported by the data
 
-1. 在这组参数下，仿真持续运行，写作没有被审稿挤掉，新论文没有形成期末积压。
-   这不证明该写作比例最优，也不证明其他供需规模下一样稳定。
-2. 启发式组好信比例更高，但平均 AC 低约 0.91%。这是单个种子的组间观察，
-   不是认真审稿降低收益的因果证据。
-3. 市场里的支付份额始终是 0.5%，本轮没有观察到价格形成或调价行为。
+1. Under this configuration, writing continued, the simulation ran consistently,
+   and new papers did not create an end-of-run waiting backlog. This does not
+   establish an optimal writing fraction or stability under other supply levels.
+2. Heuristic agents had a higher good-faith fraction but approximately 0.91% lower
+   mean final AC. This is a single-seed group comparison, not causal evidence that
+   good-faith reviewing reduces earnings.
+3. Every transaction paid the same 0.5% share. No price formation or quote
+   adjustment was observed or tested.
 
-## 6. 对第二个结果的可能解释
+## 6. Possible explanations for the second finding
 
-固定 0.5% 份额意味着审稿人只获得该论文额外收益的一小部分，作者保留其余
-99.5%。努力可以提升审稿人持有份额的价值，但不会自动增加份额比例。
-启发式 agent 每次审稿投入更多努力，因此可能牺牲其他接单和写作机会。
+A fixed 0.5% share gives the reviewer only a small portion of the additional value
+created by reviewing, while the author retains 99.5%. More effort can increase
+the value of the reviewer's holding, but does not automatically increase the
+ownership percentage. Longer reviews may therefore displace other review jobs
+and writing opportunities.
 
-本轮随机组完成更多短审稿，也发表更多论文。按期末持有份额计算，全部来自
-审稿的 AC 合计约 4667.07，只占总 AC 933419.52 的约 0.50%；最终 AC 主要
-反映自有论文收益与其他资本来源，不是纯粹的审稿贡献指标。
+Random agents completed more short reviews and published more papers. Final AC
+attributed to reviewer holdings was approximately 4,667.07, only 0.50% of total
+AC of 933,419.52. Final AC therefore mostly reflected authored-paper holdings and
+other capital sources, rather than being a pure measure of review contribution.
 
-这些因素与观察一致，但没有通过本轮单独隔离。论文质量、收益发生时间、
-其他人对自己论文的审稿、30 步预测范围和随机路径也可能影响结果。
+These explanations are consistent with the observations but were not isolated
+by this run. Paper quality, timing of earnings, reviews received from others,
+the 30-step forecast horizon and random trajectories may also affect the result.
 
-## 7. 不能得出的结论与下一步
+## 7. Unsupported claims and next steps
 
-不能据此说新市场优于旧市场、随机策略普遍更好、好信审稿没有价值，或动态
-竞价已经有效。这里的收益是本地 main 的 accrual 模型结果，不是真实引用增量。
-本轮也没有同初始化、同种子的旧市场对照。
+This run does not establish that the new market outperforms the old market,
+that random strategies are generally superior, that good-faith reviewing lacks
+value, or that dynamic bidding works. Earnings come from local main's accrual
+model, not measured real-world citation gains. There was no old-market control
+with the same initialization in this particular run.
 
-下一步先明确并实现报价策略，再保持初始化一致，比较 AC／报价选人和同流程
-随机选人；使用更多种子，联合衡量论文产出、模型内审稿增值、作者净收益、
-等待、劳动分配与订单集中度。不能只用总 AC 或成交数量判断机制是否更好。
+The next step is to specify and implement a quoting policy, then compare
+AC-to-price selection against random selection under the same workflow and
+initialization. Use multiple seeds and jointly evaluate publication throughput,
+model-generated review value, author net benefit, waiting, labour allocation and
+assignment concentration. Total AC or transaction counts alone are insufficient.
 
-## 8. 数据与复现
+## 8. Data and reproduction
 
-- `summary.json`：参数快照和摘要；`history.json`：完整历史。
-- `run.log`：运行输出；`summary.png`：总览；`agent_group_comparison.png`：组间比较。
-- `conclusions.md`：本轮更详细的初步分析。
+- `summary.json`: configuration snapshot and summary; `history.json`: full history.
+- `run.log`: execution log; `summary.png`: overview;
+  `agent_group_comparison.png`: group comparison.
+- `conclusions.md`: additional preliminary analysis of this run.
 
 ```powershell
 python experiments/ac_market_single_2026-11-10/run.py
 ```
 
-该命令覆盖本目录的模拟输出，不训练 RL、不修改全局默认配置，也不发布到 gallery。
+The command overwrites simulation outputs in this directory. It does not train
+RL, change global configuration defaults, or publish to the gallery.
