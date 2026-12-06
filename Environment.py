@@ -95,6 +95,9 @@ class Environment:
         citation_ac_per_new_paper: float = SIM.citation_ac_per_new_paper,
         citation_income_smoothing: float = SIM.citation_income_smoothing,
         history: "History | None" = None,
+        market_mechanism: str = SIM.market_mechanism,
+        market_config=None,
+        market_seed: int = SIM.seed,
         unlimited_review_supply: bool = False,
     ):
         if agents is not None and num_agents is not None:
@@ -171,6 +174,21 @@ class Environment:
         else:
             Agent.training_supply_holdings = []
         self._configure_agents()
+        if market_mechanism not in {"legacy", "sampled_bidding"}:
+            raise ValueError("unknown market mechanism")
+        self.market_mechanism = market_mechanism
+        self.review_market = None
+        if market_mechanism == "sampled_bidding":
+            from ReviewMarketplace import ReviewMarketplace
+            if self.unlimited_review_supply:
+                raise ValueError("sampled_bidding does not support synthetic unlimited training supply")
+            hooks = ("offer_review_this_step", "accept_review_offer", "choose_market_work_action")
+            if any(getattr(type(a), hook) is getattr(Agent, hook)
+                   for a in self.agents for hook in hooks):
+                raise ValueError("sampled_bidding v1 supports fixed heuristic/random strategies; RL needs retraining and an adapter")
+            self.review_market = ReviewMarketplace(market_config or SIM, self.agents, market_seed)
+        for agent in self.agents:
+            agent.sampled_market_enabled = self.review_market is not None
         # Smoothed citation AC handed out per timestep. Prior: every agent
         # publishes one paper per expected paper-effort target.
         self.citation_income_per_timestep = (
@@ -189,12 +207,19 @@ class Environment:
         self._update_citation_forecasts()
         self._refresh_supply_rates()
         self._list_scheduled_papers()
-        self._update_market_prices()
-        self._clear_review_market()
+        if self.review_market is None:
+            self._update_market_prices()
+            self._clear_review_market()
+            market_claimers = set()
+        else:
+            market_claimers = self.review_market.clear(self)
+            self.market_assignments = len(market_claimers)
 
         order = list(self.agents)
         random.shuffle(order)
-        if self.review_paradigm == REVIEW_PARADIGM_DISCRETE:
+        if self.review_market is not None:
+            self._sampled_work_phase(order, market_claimers)
+        elif self.review_paradigm == REVIEW_PARADIGM_DISCRETE:
             claimers = self._marketplace_phase(order)
             self._work_phase(order, claimers)
         else:
@@ -225,6 +250,20 @@ class Environment:
         return self
 
     # ---- phases ----------------------------------------------------------
+    def _sampled_work_phase(self, order, claimers):
+        for agent in order:
+            agent.current_timestep = self.timestep
+            if agent in claimers:
+                records = [agent.apply_initial_review_effort()]
+            elif self.review_paradigm == REVIEW_PARADIGM_DISCRETE:
+                records = [agent.work_turn()]
+            else:
+                records = agent.act_continuous()
+            if self.history is not None:
+                for record in records:
+                    if record is not None:
+                        self.history.record_action(self, agent, record)
+
     def _continuous_phase(self, order: list[Agent]) -> None:
         """Single merged phase: each agent makes one decision and spends one
         timestep of effort on it (claim+review, continue review, research, or
@@ -305,8 +344,9 @@ class Environment:
 
     # ---- marketplace bookkeeping ----------------------------------------
     def market(self):
-        """Backwards-compatible alias for the price-table refresh."""
-        self._update_market_prices()
+        """Legacy price refresh; sampled quotes refresh only in run_timestep."""
+        if self.review_market is None:
+            self._update_market_prices()
 
     def _update_market_prices(self) -> None:
         listed = [

@@ -52,7 +52,7 @@ In `discrete` mode, an agent chooses a fixed **bad-faith** or **good-faith**
 review when it claims a paper. That choice locks in the review's duration: the
 environment automatically adds review effort each timestep until the duration is complete, so the agent cannot switch back to writing partway
 through. A bad-faith review takes `T_B = 1` timestep. A good-faith review takes
-the configured `good_faith_review_threshold`. 
+the configured `good_faith_review_threshold`.
 
 Review effort determines the proportional increase (the review's `epsilon`) in
 the paper's accrual rate.
@@ -75,16 +75,16 @@ consecutive.
 
 With the `continuous_publishing = "threshold"` setting, a manuscript
 publishes automatically when it reaches `continuous_paper_timesteps`, currently
-`50` writing timesteps. 
+`50` writing timesteps.
 
-With `continuous_publishing = "choice"`, publishing behavior differs by review paradigm. In continuous mode, the agent instead decides when to publish, trading earlier market entry against more time spent writing. The agent theoretically can choose to publish after its first writing timestep, so the minimum is 1 unit of writing effort. 
+With `continuous_publishing = "choice"`, publishing behavior differs by review paradigm. In continuous mode, the agent instead decides when to publish, trading earlier market entry against more time spent writing. The agent theoretically can choose to publish after its first writing timestep, so the minimum is 1 unit of writing effort.
 In discrete mode, publication remains automatic once the manuscript reaches its
-assigned target. However, that target is determined by `paper_effort_mode`. It can be `fixed`, which uses `discrete_paper_timesteps`; `uniform`, which samples a per-paper target between `paper_effort_min` and `paper_effort_max` (currently 130-170), and `quality_scaled`, which similarly assigns a value between `paper_effort_min` and `paper_effort_max` but in accordance to the paper’s sampled quality. This quality is sampled from a Gaussian distribution centered on the author’s intrinsic talent. 
+assigned target. However, that target is determined by `paper_effort_mode`. It can be `fixed`, which uses `discrete_paper_timesteps`; `uniform`, which samples a per-paper target between `paper_effort_min` and `paper_effort_max` (currently 130-170), and `quality_scaled`, which similarly assigns a value between `paper_effort_min` and `paper_effort_max` but in accordance to the paper’s sampled quality. This quality is sampled from a Gaussian distribution centered on the author’s intrinsic talent.
 
 
 ## Features
 Our environment stresses a few main features:
-- Flexible interfaces for agent, environment, market, and paper classes. This allows for multiple implementations of various algorithms and agent populations, including heuristic, random, probabilistic, tabular/linear RL, low-talent RL, and DQN. 
+- Flexible interfaces for agent, environment, market, and paper classes. This allows for multiple implementations of various algorithms and agent populations, including heuristic, random, probabilistic, tabular/linear RL, low-talent RL, and DQN.
 - `config.py` is the central place for tunable simulation settings, including review and writing rules, pricing, paper quality, and learning parameters. CLI flags can be used to override individual settings for a single experiment.
 - Each run records action choices, review effort and classification, paper ownership and accrual, agent capital, and inequality metrics. The reports compare strategies and outcomes across agent groups in the same simulation.
 - Optional market rules can be toggled for targeted experiments: fair-market offers, adaptive author pricing, reviewer supply-and-demand adjustments, and value-based matching of papers to reviewers.
@@ -116,6 +116,17 @@ Both the terminal summary and the gallery compare the various agent groups and r
 
 ## Reinforcement-learning agents
 
+`train_rl.py` trains a Q-learning agent against heuristic opponents. Note that the action space and feature vector changed with the single-review marketplace overhaul, so any policy saved before that change (in `policies/`) is incompatible and must be retrained. `run_simulation.py` defaults to heuristic agents; pass `--rl-agents N` to include RL agents.
+
+
+### Experimental AC/price reviewer marketplace
+
+An opt-in, bounded-search bidding mechanism lets reviewers quote ownership
+shares and authors select by existing academic capital divided by the quote.
+It supports fixed heuristic/random strategies; legacy remains the default.
+See [mechanism and evaluation](design_docs/ac_review_market.md) for parameters,
+assumptions, run commands and the paired comparison script. No RL training is
+needed for the pilot.
 `train_rl.py` trains Q-learning agents. Note that the action space and feature vector changed with the single-review marketplace overhaul, so any policy saved before that change (in `policies/`) is incompatible and must be retrained. Agent counts come from `config.py`; the current defaults select 20 RL agents and no heuristic agents. CLI flags override these counts.
 
 ## Progress update: quality and speed talents (2026-09-23)
@@ -396,7 +407,7 @@ python train_discrete_rl.py --no-archive
 python train_dqn.py --no-archive
 ```
 
-When a simulation includes RL or DQN agents, it automatically loads the matching saved policy from `policies/` when autoloading is enabled and the file exists. Otherwise, the agents start with a blank policy. 
+When a simulation includes RL or DQN agents, it automatically loads the matching saved policy from `policies/` when autoloading is enabled and the file exists. Otherwise, the agents start with a blank policy.
 
 A saved policy can be used only when it was trained with the same agent architecture, available actions, state inputs, and review paradigm as the current simulation. If any of these change, the old policy is incompatible and must be retrained. For example, after adding an action or changing the feature vector, the previously trained policy becomes invalid. Additionally, a continuous policy cannot be used in a discrete review paradigm simulation, and
 vice versa.

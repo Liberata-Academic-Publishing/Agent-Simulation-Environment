@@ -1,0 +1,14 @@
+{
+  "focused_tests": 65,
+  "focused_tests_passed": 65,
+  "new_dependency_tests": 22,
+  "matrix_cases": 51,
+  "matrix_steps": 12750,
+  "replay_check": "passed after JSON normalization (tuple/list serialization only)",
+  "scope": "fixed heuristic/random strategies; continuous/discrete; threshold publishing",
+  "production_fixes": [
+    "allow zero author budget consistently",
+    "reject boolean candidate count",
+    "reject unsupported unlimited synthetic training supply at construction"
+  ]
+}

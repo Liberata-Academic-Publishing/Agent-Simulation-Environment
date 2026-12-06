@@ -834,6 +834,8 @@ def build_simulation(
     use_competition_adjusted_forecast: bool = SIM.use_competition_adjusted_forecast,
     use_scarcity_pricing: bool = SIM.use_scarcity_pricing,
     reviewer_pressure_exponent: float = SIM.reviewer_pressure_exponent,
+    market_mechanism: str = SIM.market_mechanism,
+    market_config=None,
     use_merit_market_clearing: bool = SIM.use_merit_market_clearing,
     target_market_wait_timesteps: float = SIM.target_market_wait_timesteps,
     adaptive_pricing_learning_rate: float = SIM.adaptive_pricing_learning_rate,
@@ -929,6 +931,7 @@ def build_simulation(
     seed_initial_papers(agents)
 
     return Environment(
+        market_seed=seed,
         agents=agents,
         papers=Agent.all_papers,
         forecast_horizon_timesteps=SIM.forecast_horizon_timesteps,
@@ -943,6 +946,8 @@ def build_simulation(
         use_competition_adjusted_forecast=use_competition_adjusted_forecast,
         use_scarcity_pricing=use_scarcity_pricing,
         reviewer_pressure_exponent=reviewer_pressure_exponent,
+        market_mechanism=market_mechanism,
+        market_config=market_config,
         use_merit_market_clearing=use_merit_market_clearing,
         target_market_wait_timesteps=target_market_wait_timesteps,
         adaptive_pricing_learning_rate=adaptive_pricing_learning_rate,
@@ -1204,6 +1209,17 @@ def parse_args(argv=None):
         "--dqn-freeze", dest="dqn_freeze", action="store_true",
         help="Run DQN agents greedily with no online learning.",
     )
+    parser.add_argument("--market-mechanism", choices=("legacy", "sampled_bidding"),
+                        default=SIM.market_mechanism)
+    # Expose every market tuning field once; config.py remains the default source.
+    for field_name, default in asdict(SIM).items():
+        if not field_name.startswith("market_") or field_name == "market_mechanism":
+            continue
+        if isinstance(default, tuple):
+            value_type = lambda value: tuple(float(x) for x in value.split(","))
+        else:
+            value_type = type(default)
+        parser.add_argument("--" + field_name.replace("_", "-"), type=value_type, default=default)
     return parser.parse_args(argv)
 
 
@@ -1232,6 +1248,8 @@ def build_run_config(
     use_competition_adjusted_forecast: bool = SIM.use_competition_adjusted_forecast,
     use_scarcity_pricing: bool = SIM.use_scarcity_pricing,
     reviewer_pressure_exponent: float = SIM.reviewer_pressure_exponent,
+    market_mechanism: str = SIM.market_mechanism,
+    market_config=None,
     use_merit_market_clearing: bool = SIM.use_merit_market_clearing,
     target_market_wait_timesteps: float = SIM.target_market_wait_timesteps,
     adaptive_pricing_learning_rate: float = SIM.adaptive_pricing_learning_rate,
@@ -1274,6 +1292,9 @@ def build_run_config(
     config["use_competition_adjusted_forecast"] = use_competition_adjusted_forecast
     config["use_scarcity_pricing"] = use_scarcity_pricing
     config["reviewer_pressure_exponent"] = reviewer_pressure_exponent
+    if market_config is not None:
+        config.update({k:v for k,v in asdict(market_config).items() if k.startswith("market_")})
+    config["market_mechanism"] = market_mechanism
     config["use_merit_market_clearing"] = use_merit_market_clearing
     config["target_market_wait_timesteps"] = target_market_wait_timesteps
     config["adaptive_pricing_learning_rate"] = adaptive_pricing_learning_rate
@@ -1335,6 +1356,8 @@ def archive_run(
     use_competition_adjusted_forecast: bool = SIM.use_competition_adjusted_forecast,
     use_scarcity_pricing: bool = SIM.use_scarcity_pricing,
     reviewer_pressure_exponent: float = SIM.reviewer_pressure_exponent,
+    market_mechanism: str = SIM.market_mechanism,
+    market_config=None,
     use_merit_market_clearing: bool = SIM.use_merit_market_clearing,
     target_market_wait_timesteps: float = SIM.target_market_wait_timesteps,
     adaptive_pricing_learning_rate: float = SIM.adaptive_pricing_learning_rate,
@@ -1370,6 +1393,8 @@ def archive_run(
             use_competition_adjusted_forecast=use_competition_adjusted_forecast,
             use_scarcity_pricing=use_scarcity_pricing,
             reviewer_pressure_exponent=reviewer_pressure_exponent,
+            market_mechanism=market_mechanism,
+            market_config=market_config,
             use_merit_market_clearing=use_merit_market_clearing,
             target_market_wait_timesteps=target_market_wait_timesteps,
             adaptive_pricing_learning_rate=adaptive_pricing_learning_rate,
@@ -1410,6 +1435,8 @@ def prompt_and_archive(
     use_competition_adjusted_forecast: bool = SIM.use_competition_adjusted_forecast,
     use_scarcity_pricing: bool = SIM.use_scarcity_pricing,
     reviewer_pressure_exponent: float = SIM.reviewer_pressure_exponent,
+    market_mechanism: str = SIM.market_mechanism,
+    market_config=None,
     use_merit_market_clearing: bool = SIM.use_merit_market_clearing,
     target_market_wait_timesteps: float = SIM.target_market_wait_timesteps,
     adaptive_pricing_learning_rate: float = SIM.adaptive_pricing_learning_rate,
@@ -1458,6 +1485,8 @@ def prompt_and_archive(
         use_competition_adjusted_forecast=use_competition_adjusted_forecast,
         use_scarcity_pricing=use_scarcity_pricing,
         reviewer_pressure_exponent=reviewer_pressure_exponent,
+        market_mechanism=market_mechanism,
+        market_config=market_config,
         use_merit_market_clearing=use_merit_market_clearing,
         target_market_wait_timesteps=target_market_wait_timesteps,
         adaptive_pricing_learning_rate=adaptive_pricing_learning_rate,
@@ -1552,8 +1581,12 @@ def _run_fixed_strategy(args, *, seed: int, title: str | None = None) -> dict:
 
 
 def _run_once(args, *, seed: int, title: str | None = None) -> dict:
+    active_market_config = replace(SIM, **{name:getattr(args,name)
+        for name in asdict(SIM) if name.startswith("market_")})
     _apply_review_bump_config(args)
     if args.fixed_strategy:
+        if args.market_mechanism != "legacy":
+            raise ValueError("--fixed-strategy cohorts are not adapted to sampled_bidding; use heuristic/random agent counts")
         return _run_fixed_strategy(args, seed=seed, title=title)
     rl_policy_path, low_talent_rl_policy_path, dqn_policy_path = _policy_paths(args)
 
@@ -1587,6 +1620,8 @@ def _run_once(args, *, seed: int, title: str | None = None) -> dict:
         use_competition_adjusted_forecast=args.use_competition_adjusted_forecast,
         use_scarcity_pricing=args.use_scarcity_pricing,
         reviewer_pressure_exponent=args.reviewer_pressure_exponent,
+        market_mechanism=args.market_mechanism,
+        market_config=active_market_config,
         use_merit_market_clearing=args.use_merit_market_clearing,
         target_market_wait_timesteps=args.target_market_wait_timesteps,
         adaptive_pricing_learning_rate=args.adaptive_pricing_learning_rate,
@@ -1646,6 +1681,8 @@ def _run_once(args, *, seed: int, title: str | None = None) -> dict:
             use_competition_adjusted_forecast=args.use_competition_adjusted_forecast,
             use_scarcity_pricing=args.use_scarcity_pricing,
             reviewer_pressure_exponent=args.reviewer_pressure_exponent,
+            market_mechanism=args.market_mechanism,
+            market_config=active_market_config,
             use_merit_market_clearing=args.use_merit_market_clearing,
             target_market_wait_timesteps=args.target_market_wait_timesteps,
             adaptive_pricing_learning_rate=args.adaptive_pricing_learning_rate,
@@ -1679,6 +1716,8 @@ def _run_once(args, *, seed: int, title: str | None = None) -> dict:
             use_competition_adjusted_forecast=args.use_competition_adjusted_forecast,
             use_scarcity_pricing=args.use_scarcity_pricing,
             reviewer_pressure_exponent=args.reviewer_pressure_exponent,
+            market_mechanism=args.market_mechanism,
+            market_config=active_market_config,
             use_merit_market_clearing=args.use_merit_market_clearing,
             target_market_wait_timesteps=args.target_market_wait_timesteps,
             adaptive_pricing_learning_rate=args.adaptive_pricing_learning_rate,

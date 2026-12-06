@@ -1,0 +1,23 @@
+...................F..............F
+======================================================================
+FAIL: test_invalid_ac_and_requests_fail (test_market_dependencies.MarketDependencyTest.test_invalid_ac_and_requests_fail) (budget=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\test_market_dependencies.py", line 171, in test_invalid_ac_and_requests_fail
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_zero_budget_is_valid_config_and_cannot_match (test_market_dependencies.MarketDependencyTest.test_zero_budget_is_valid_config_and_cannot_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\test_market_dependencies.py", line 116, in test_zero_budget_is_valid_config_and_cannot_match
+    self.assertEqual(env.history.scalars['market_over_budget'][-1], 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 2
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.333s
+
+FAILED (failures=2)

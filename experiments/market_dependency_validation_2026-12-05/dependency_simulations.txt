@@ -1,0 +1,159 @@
+1/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'continuous', 'mechanism': 'legacy', 'seed': 11}: publications=156 reviews=0 checks=passed
+2/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'continuous', 'mechanism': 'legacy', 'seed': 22}: publications=155 reviews=0 checks=passed
+3/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'continuous', 'mechanism': 'sampled_bidding', 'seed': 11}: publications=148 reviews=144 checks=passed
+4/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'continuous', 'mechanism': 'sampled_bidding', 'seed': 22}: publications=149 reviews=149 checks=passed
+5/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'discrete', 'mechanism': 'legacy', 'seed': 11}: publications=56 reviews=0 checks=passed
+6/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'discrete', 'mechanism': 'legacy', 'seed': 22}: publications=56 reviews=0 checks=passed
+7/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'discrete', 'mechanism': 'sampled_bidding', 'seed': 11}: publications=52 reviews=75 checks=passed
+8/51 {'label': 'integration', 'population': 'heuristic', 'paradigm': 'discrete', 'mechanism': 'sampled_bidding', 'seed': 22}: publications=52 reviews=74 checks=passed
+9/51 {'label': 'integration', 'population': 'random', 'paradigm': 'continuous', 'mechanism': 'legacy', 'seed': 11}: publications=134 reviews=157 checks=passed
+10/51 {'label': 'integration', 'population': 'random', 'paradigm': 'continuous', 'mechanism': 'legacy', 'seed': 22}: publications=133 reviews=155 checks=passed
+11/51 {'label': 'integration', 'population': 'random', 'paradigm': 'continuous', 'mechanism': 'sampled_bidding', 'seed': 11}: publications=139 reviews=160 checks=passed
+12/51 {'label': 'integration', 'population': 'random', 'paradigm': 'continuous', 'mechanism': 'sampled_bidding', 'seed': 22}: publications=136 reviews=160 checks=passed
+13/51 {'label': 'integration', 'population': 'random', 'paradigm': 'discrete', 'mechanism': 'legacy', 'seed': 11}: publications=56 reviews=0 checks=passed
+14/51 {'label': 'integration', 'population': 'random', 'paradigm': 'discrete', 'mechanism': 'legacy', 'seed': 22}: publications=56 reviews=0 checks=passed
+15/51 {'label': 'integration', 'population': 'random', 'paradigm': 'discrete', 'mechanism': 'sampled_bidding', 'seed': 11}: publications=54 reviews=78 checks=passed
+16/51 {'label': 'integration', 'population': 'random', 'paradigm': 'discrete', 'mechanism': 'sampled_bidding', 'seed': 22}: publications=53 reviews=77 checks=passed
+17/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'continuous', 'mechanism': 'legacy', 'seed': 11}: publications=131 reviews=155 checks=passed
+18/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'continuous', 'mechanism': 'legacy', 'seed': 22}: publications=133 reviews=156 checks=passed
+19/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'continuous', 'mechanism': 'sampled_bidding', 'seed': 11}: publications=136 reviews=156 checks=passed
+20/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'continuous', 'mechanism': 'sampled_bidding', 'seed': 22}: publications=136 reviews=157 checks=passed
+21/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'discrete', 'mechanism': 'legacy', 'seed': 11}: publications=56 reviews=0 checks=passed
+22/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'discrete', 'mechanism': 'legacy', 'seed': 22}: publications=56 reviews=0 checks=passed
+23/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'discrete', 'mechanism': 'sampled_bidding', 'seed': 11}: publications=53 reviews=77 checks=passed
+24/51 {'label': 'integration', 'population': 'mixed', 'paradigm': 'discrete', 'mechanism': 'sampled_bidding', 'seed': 22}: publications=52 reviews=76 checks=passed
+25/51 {'label': 'reference', 'seed': 11}: publications=136 reviews=156 checks=passed
+26/51 {'label': 'reference', 'seed': 22}: publications=136 reviews=157 checks=passed
+27/51 {'label': 'reference', 'seed': 33}: publications=136 reviews=159 checks=passed
+28/51 {'label': 'candidates_1', 'seed': 11, 'candidates': 1}: publications=137 reviews=156 checks=passed
+29/51 {'label': 'candidates_1', 'seed': 22, 'candidates': 1}: publications=138 reviews=159 checks=passed
+30/51 {'label': 'candidates_1', 'seed': 33, 'candidates': 1}: publications=136 reviews=157 checks=passed
+31/51 {'label': 'candidates_12', 'seed': 11, 'candidates': 12}: publications=135 reviews=157 checks=passed
+32/51 {'label': 'candidates_12', 'seed': 22, 'candidates': 12}: publications=138 reviews=157 checks=passed
+33/51 {'label': 'candidates_12', 'seed': 33, 'candidates': 12}: publications=137 reviews=159 checks=passed
+34/51 {'label': 'ask_half', 'seed': 11, 'ask_scale': 0.5}: publications=136 reviews=158 checks=passed
+35/51 {'label': 'ask_half', 'seed': 22, 'ask_scale': 0.5}: publications=136 reviews=157 checks=passed
+36/51 {'label': 'ask_half', 'seed': 33, 'ask_scale': 0.5}: publications=136 reviews=159 checks=passed
+37/51 {'label': 'ask_double', 'seed': 11, 'ask_scale': 2}: publications=136 reviews=157 checks=passed
+38/51 {'label': 'ask_double', 'seed': 22, 'ask_scale': 2}: publications=137 reviews=161 checks=passed
+39/51 {'label': 'ask_double', 'seed': 33, 'ask_scale': 2}: publications=139 reviews=161 checks=passed
+40/51 {'label': 'initial_0', 'seed': 11, 'initial': 0}: publications=134 reviews=130 checks=passed
+41/51 {'label': 'initial_0', 'seed': 22, 'initial': 0}: publications=139 reviews=135 checks=passed
+42/51 {'label': 'initial_0', 'seed': 33, 'initial': 0}: publications=135 reviews=132 checks=passed
+43/51 {'label': 'initial_10', 'seed': 11, 'initial': 10}: publications=137 reviews=255 checks=passed
+44/51 {'label': 'initial_10', 'seed': 22, 'initial': 10}: publications=138 reviews=255 checks=passed
+45/51 {'label': 'initial_10', 'seed': 33, 'initial': 10}: publications=135 reviews=253 checks=passed
+46/51 {'label': 'zero_budget', 'seed': 11, 'budget': 0}: publications=156 reviews=0 checks=passed
+47/51 {'label': 'zero_budget', 'seed': 22, 'budget': 0}: publications=155 reviews=0 checks=passed
+48/51 {'label': 'zero_budget', 'seed': 33, 'budget': 0}: publications=156 reviews=0 checks=passed
+49/51 {'label': 'no_release', 'seed': 11, 'release': False}: publications=156 reviews=0 checks=passed
+50/51 {'label': 'no_release', 'seed': 22, 'release': False}: publications=155 reviews=0 checks=passed
+51/51 {'label': 'no_release', 'seed': 33, 'release': False}: publications=156 reviews=0 checks=passed
+{
+  "cases": 51,
+  "total_steps": 12750,
+  "sequential_seed_replay": "passed",
+  "supported_modes": "passed",
+  "note": "No-trade for zero budget or withholding is expected, not a failure.",
+  "sensitivity_means": {
+    "reference": {
+      "new_papers": 136,
+      "completed_reviews": 157.33333333333334,
+      "writing_fraction": 0.8893333333333333,
+      "total_ac": 136.00000000000003,
+      "capital_gini": 0.14525719975490192,
+      "assignment_gini": 0.5582061760829375,
+      "pending": 0,
+      "mean_wait": 1.521603574556166,
+      "mean_share": 0.005335440550115437
+    },
+    "candidates_1": {
+      "new_papers": 137,
+      "completed_reviews": 157.33333333333334,
+      "writing_fraction": 0.8943333333333333,
+      "total_ac": 137.00000000000003,
+      "capital_gini": 0.14059872265258497,
+      "assignment_gini": 0.525385424683102,
+      "pending": 1.6666666666666667,
+      "mean_wait": 3.821333890613805,
+      "mean_share": 0.0058693198026961765
+    },
+    "candidates_12": {
+      "new_papers": 136.66666666666666,
+      "completed_reviews": 157.66666666666666,
+      "writing_fraction": 0.891,
+      "total_ac": 136.66666666666669,
+      "capital_gini": 0.1474951147849073,
+      "assignment_gini": 0.5962569881201958,
+      "pending": 0,
+      "mean_wait": 1.384211215932914,
+      "mean_share": 0.00479605607966457
+    },
+    "ask_half": {
+      "new_papers": 136,
+      "completed_reviews": 158,
+      "writing_fraction": 0.8905555555555555,
+      "total_ac": 136.00000000000003,
+      "capital_gini": 0.14623473651960794,
+      "assignment_gini": 0.5637617316384931,
+      "pending": 0,
+      "mean_wait": 1.5320202412228325,
+      "mean_share": 0.0026832672060345514
+    },
+    "ask_double": {
+      "new_papers": 137.33333333333334,
+      "completed_reviews": 159.66666666666666,
+      "writing_fraction": 0.8924444444444445,
+      "total_ac": 137.33333333333334,
+      "capital_gini": 0.14439016713850913,
+      "assignment_gini": 0.5213746788636209,
+      "pending": 0.6666666666666666,
+      "mean_wait": 1.1402651876571035,
+      "mean_share": 0.010977147859218427
+    },
+    "initial_0": {
+      "new_papers": 136,
+      "completed_reviews": 132.33333333333334,
+      "writing_fraction": 0.9034444444444444,
+      "total_ac": 133.99999999999997,
+      "capital_gini": 0.21922967298321275,
+      "assignment_gini": 0.5564585483316135,
+      "pending": 0.3333333333333333,
+      "mean_wait": 0.354968303110718,
+      "mean_share": 0.005291860165118679
+    },
+    "initial_10": {
+      "new_papers": 136.66666666666666,
+      "completed_reviews": 254.33333333333334,
+      "writing_fraction": 0.8461111111111111,
+      "total_ac": 136.66666666666669,
+      "capital_gini": 0.12059937899393088,
+      "assignment_gini": 0.478354762007559,
+      "pending": 0,
+      "mean_wait": 20.5765866869174,
+      "mean_share": 0.005802242780501335
+    },
+    "zero_budget": {
+      "new_papers": 155.66666666666666,
+      "completed_reviews": 0,
+      "writing_fraction": 1.0,
+      "total_ac": 155.6666666666667,
+      "capital_gini": 0.1368366878044298,
+      "assignment_gini": 0.0,
+      "pending": 179,
+      "mean_wait": null,
+      "mean_share": null
+    },
+    "no_release": {
+      "new_papers": 155.66666666666666,
+      "completed_reviews": 0,
+      "writing_fraction": 1.0,
+      "total_ac": 155.6666666666667,
+      "capital_gini": 0.1368366878044298,
+      "assignment_gini": 0.0,
+      "pending": 0,
+      "mean_wait": null,
+      "mean_share": null
+    }
+  }
+}
