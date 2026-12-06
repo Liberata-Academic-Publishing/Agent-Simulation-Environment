@@ -199,8 +199,12 @@ class Agent(ABC):
         """None withholds review; shares are fractions of the whole paper."""
         if not getattr(self, "request_reviews_enabled", True):
             return None
-        return (getattr(self, "review_min_ac", config.market_min_reviewer_ac),
-                getattr(self, "review_max_share", config.market_author_max_share))
+        budget = getattr(self, "review_max_share", config.market_author_max_share)
+        if not math.isfinite(budget) or not 0 <= budget <= 1:
+            raise ValueError("invalid author budget")
+        if config.market_release_policy == "budget" and budget < config.market_share_tick:
+            return None
+        return (getattr(self, "review_min_ac", config.market_min_reviewer_ac), budget)
 
     def review_ask_share(self, config):
         return getattr(self, "review_ask", config.market_default_ask_share)

@@ -110,7 +110,8 @@ class MarketDependencyTest(unittest.TestCase):
             market_default_ask_share=.5, market_author_max_share=.8, market_min_reviewer_ac=1e9)))
 
     def test_zero_budget_is_valid_config_and_cannot_match(self):
-        env, paper = self.world(config=replace(SIM, market_author_max_share=0))
+        env, paper = self.world(config=replace(SIM, market_author_max_share=0,
+                                             market_release_policy='always'))
         env.run(3)
         self.assertFalse(paper.review_claimed)
         self.assertEqual(env.history.scalars['market_over_budget'][-1], 2)

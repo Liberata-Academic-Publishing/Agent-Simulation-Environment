@@ -460,6 +460,8 @@ class History:
 
         self.market_metadata = {}
         self.market_trades = []
+        self.market_quotes = []
+        self.market_requests = []
         self.timesteps: list[int] = []
         self.scalars: dict[str, list[float]] = {name: [] for name in self.metrics}
         for name in _ACTION_DERIVED_METRICS:
@@ -524,14 +526,17 @@ class History:
         if market is not None:
             c = market.config
             self.market_metadata["seed"] = market.seed
-            self.market_metadata.update({name: getattr(c, name) for name in (
-                "market_candidate_limit", "market_ac_bin_edges", "market_min_reviewer_ac",
-                "market_share_tick", "market_default_ask_share", "market_author_max_share")})
+            from dataclasses import fields
+            self.market_metadata.update({field.name: getattr(c, field.name)
+                for field in fields(c) if field.name.startswith("market_")
+                and field.name != "market_mechanism"})
             self.market_metadata["agents"] = {
                 str(i): self._label(a, "Agent") for i, a in enumerate(env.agents)}
             self.market_metadata["papers"] = {
                 str(i): self._label(p, "Paper") for p, i in market.paper_ids.items()}
             self.market_trades.extend(asdict(trade) for trade in market.trades)
+            self.market_quotes.extend(market.quotes)
+            self.market_requests.extend(market.requests)
             for name, value in market.metrics.items():
                 self.scalars.setdefault("market_" + name, []).append(float(value))
         for name, fn in self.metrics.items():
@@ -815,6 +820,8 @@ class History:
         return {
             "market_metadata": dict(self.market_metadata),
             "market_trades": list(self.market_trades),
+            "market_quotes": list(self.market_quotes),
+            "market_requests": list(self.market_requests),
             "timesteps": list(self.timesteps),
             "days": list(self.timesteps),
             "scalars": {k: list(v) for k, v in self.scalars.items()},
@@ -1138,6 +1145,8 @@ class History:
         return {
             "market_metadata": dict(self.market_metadata),
             "market_trades": list(self.market_trades),
+            "market_quotes": list(self.market_quotes),
+            "market_requests": list(self.market_requests),
             "timesteps": list(self.timesteps),
             "days": list(self.timesteps),
             "scalars": {k: list(v) for k, v in self.scalars.items()},
@@ -1204,6 +1213,8 @@ class History:
         history = cls()
         history.market_metadata = dict(data.get("market_metadata", {}))
         history.market_trades = list(data.get("market_trades", []))
+        history.market_quotes = list(data.get("market_quotes", []))
+        history.market_requests = list(data.get("market_requests", []))
         timesteps = data.get("timesteps") or data.get("days") or []
         history.timesteps = [int(t) for t in timesteps]
 

@@ -70,6 +70,10 @@ CLI flags for one-off overrides.
 - Optional `market_mechanism="sampled_bidding"` uses current reviewer AC / ask,
   bounded AC-bucket sampling, author budgets and explicit locked shares.
 - Fixed heuristic/random strategies only in v1; no RL training/adapters yet.
+- Sampled-market asks and author budgets now adapt by default; controls are
+  `market_quote_policy="fixed"` and `market_budget_policy="static"`.
+- Market fields are exposed as `--market-*` CLI flags. Quote/request trajectories
+  are exported in History. See `design_docs/variable_market.md`.
 - Design/parameters: `design_docs/ac_review_market.md`.
 - Tests: `python -m unittest test_review_market`.
 - Dependency checks: `python -m unittest test_market_dependencies`;

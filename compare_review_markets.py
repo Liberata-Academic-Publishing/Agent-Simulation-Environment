@@ -46,7 +46,8 @@ def run_one(mode, seed, steps, count, candidate_limit=5, ask_scale=1):
         p.list_on_market(0)
     Agent.all_papers = papers
     initial_count = len(papers)
-    config = replace(SIM, seed=seed,
+    config = replace(SIM, seed=seed, market_quote_policy='fixed',
+        market_budget_policy='static', market_release_policy='always',
         market_mechanism='sampled_bidding' if mode.startswith('sampled') else 'legacy',
         market_candidate_limit=count if mode == 'sampled_full' else candidate_limit)
     h = History(track_papers=False)

@@ -1,0 +1,176 @@
+
+Simulation finished after 40 timesteps
+Agents: 4
+Papers: 16
+Review paradigm: continuous
+Continuous publishing: threshold
+- auto-publish after 50 writing-effort timesteps
+
+Marketplace overview
+- papers reviewed: 15/16
+- good-faith reviews: 1
+- bad-faith reviews: 14
+- papers on market (unclaimed): 1
+- papers in review right now: 0
+- fair-market review price: 4.76%
+- mean reviewer epsilon: 0.061
+- market diagnostics: listed this step=0, claimed this step=0, instant-claim rate=20.0%, mean time on market=4.80 ts
+- mean author offer multiplier: 1.000
+- paper quality: mean=1.03, min=0.60, max=1.71
+- capital Gini (inequality): 0.127
+
+Top reviewers (by reputation = share-weighted accrual rate per review)
+- Random Agent 1: reputation=0.01 epsilon=0.096 over 8 reviews
+- Random Agent 2: reputation=0.00 epsilon=0.047 over 7 reviews
+
+Action counts
+- write_paper: 122
+- review_started: 15
+- review_finished_write: 15
+- review_continued: 8
+
+Agent type comparison
+- RandomAgent: agents=2, mean AC=3.99, papers=8, reviews=15 (good=1, bad=14, good%=6.7), avg effort=1.94, good/agent=0.5, bad/agent=7.0, mean reputation=0.01, mean epsilon=0.071
+- HeuristicAgent: agents=2, mean AC=3.63, papers=8, reviews=0 (good=0, bad=0, good%=0.0), avg effort=0.00, good/agent=0.0, bad/agent=0.0, mean reputation=0.00, mean epsilon=0.050
+
+Top and bottom agents
+- top: Random Agent 1 (RandomAgent), AC=5.16, papers=4, reviews=8 (good=1, bad=7), avg review effort=2.34, top actions: write_paper=19, review_started=8, review_finished_write=8
+- top: Agent 1 (HeuristicAgent), AC=3.95, papers=4, reviews=0 (good=0, bad=0), avg review effort=0.00, top actions: write_paper=40
+- top: Agent 2 (HeuristicAgent), AC=3.30, papers=4, reviews=0 (good=0, bad=0), avg review effort=0.00, top actions: write_paper=40
+- bottom: Random Agent 2 (RandomAgent), AC=2.81, papers=4, reviews=7 (good=0, bad=7), avg review effort=1.48, top actions: write_paper=23, review_started=7, review_finished_write=7
+- bottom: Agent 2 (HeuristicAgent), AC=3.30, papers=4, reviews=0 (good=0, bad=0), avg review effort=0.00, top actions: write_paper=40
+- bottom: Agent 1 (HeuristicAgent), AC=3.95, papers=4, reviews=0 (good=0, bad=0), avg review effort=0.00, top actions: write_paper=40
+
+Final agent capital
+- Random Agent 1: AC=5.16
+- Agent 1: AC=3.95
+- Agent 2: AC=3.30
+- Random Agent 2: AC=2.81
+
+Papers produced by agent
+- Agent 1: 4
+- Agent 2: 4
+- Random Agent 1: 4
+- Random Agent 2: 4
+
+Papers
+- Paper 1: author=Agent 1, quality=0.60, AC=1.75, rate=0.01, status=reviewed, reviewer shares=Random Agent 1=0.50%
+- Paper 2: author=Agent 1, quality=0.60, AC=1.91, rate=0.01, status=reviewed, reviewer shares=Random Agent 2=0.50%
+- Paper 3: author=Agent 2, quality=1.40, AC=1.11, rate=0.02, status=reviewed, reviewer shares=Random Agent 1=0.56%
+- Paper 4: author=Agent 2, quality=1.40, AC=1.76, rate=0.02, status=reviewed, reviewer shares=Random Agent 2=0.56%
+- Paper 5: author=Random Agent 1, quality=0.60, AC=2.00, rate=0.01, status=reviewed, reviewer shares=Random Agent 2=0.59%
+- Paper 6: author=Random Agent 1, quality=0.60, AC=2.33, rate=0.01, status=reviewed, reviewer shares=Random Agent 2=0.53%
+- Paper 7: author=Random Agent 2, quality=1.40, AC=0.93, rate=0.02, status=reviewed, reviewer shares=Random Agent 1=0.53%
+- Paper 8: author=Random Agent 2, quality=1.40, AC=1.35, rate=0.02, status=reviewed, reviewer shares=Random Agent 1=0.59%
+- Paper 9: author=Random Agent 1, quality=0.92, AC=0.61, rate=0.01, status=reviewed, reviewer shares=Random Agent 2=0.62%
+- Paper 10: author=Random Agent 2, quality=1.41, AC=0.50, rate=0.02, status=reviewed, reviewer shares=Random Agent 1=0.62%
+- Paper 11: author=Agent 2, quality=1.19, AC=0.30, rate=0.01, status=reviewed, reviewer shares=Random Agent 1=0.65%
+- Paper 12: author=Agent 1, quality=0.75, AC=0.30, rate=0.01, status=reviewed, reviewer shares=Random Agent 2=0.65%
+- Paper 13: author=Random Agent 1, quality=0.62, AC=0.22, rate=0.01, status=reviewed, reviewer shares=Random Agent 2=0.67%
+- Paper 14: author=Agent 2, quality=1.71, AC=0.14, rate=0.02, status=reviewed, reviewer shares=Random Agent 1=0.68%
+- Paper 15: author=Random Agent 2, quality=1.12, AC=0.00, rate=0.01, status=on market, reviewer shares=none
+- Paper 16: author=Agent 1, quality=0.68, AC=0.00, rate=0.01, status=reviewed, reviewer shares=Random Agent 1=0.71%
+
+Recent agent actions
+
+Agent 1
+- timestep 31: write_paper
+- timestep 32: write_paper
+- timestep 33: write_paper
+- timestep 34: write_paper
+- timestep 35: write_paper
+- timestep 36: write_paper
+- timestep 37: write_paper
+- timestep 38: write_paper
+- timestep 39: write_paper
+- timestep 40: write_paper
+
+Agent 2
+- timestep 31: write_paper
+- timestep 32: write_paper
+- timestep 33: write_paper
+- timestep 34: write_paper
+- timestep 35: write_paper
+- timestep 36: write_paper
+- timestep 37: write_paper
+- timestep 38: write_paper
+- timestep 39: write_paper
+- timestep 40: write_paper
+
+Random Agent 1
+- timestep 31: write_paper
+- timestep 32: write_paper
+- timestep 33: write_paper
+- timestep 34: write_paper
+- timestep 35: write_paper
+- timestep 36: write_paper
+- timestep 37: review_started of Paper 14
+- timestep 38: review_finished_write of Paper 14
+- timestep 39: review_started of Paper 16
+- timestep 40: review_finished_write of Paper 16
+
+Random Agent 2
+- timestep 31: write_paper
+- timestep 32: write_paper
+- timestep 33: write_paper
+- timestep 34: write_paper
+- timestep 35: write_paper
+- timestep 36: write_paper
+- timestep 37: write_paper
+- timestep 38: write_paper
+- timestep 39: write_paper
+- timestep 40: write_paper
+
+Choice breakdown (share of decisions)
+- write_paper: 76.2% (122)
+- start_review: 9.4% (15)
+- continue_review: 5.0% (8)
+- finish_and_write: 9.4% (15)
+
+Wrote time-series to experiments/variable_market_validation/cli_smoke\history.csv and experiments/variable_market_validation/cli_smoke\history.json
+
+Wrote charts to the runs/ folder:
+- experiments/variable_market_validation/cli_smoke\summary.png  (Overview dashboard (review effort, effort histogram, market, quality, reputation))
+- experiments/variable_market_validation/cli_smoke\agent_capital.png  (Academic capital per agent over time)
+- experiments/variable_market_validation/cli_smoke\agent_capital_by_group.png  (Academic capital over time, colored by agent type)
+- experiments/variable_market_validation/cli_smoke\talent_vs_ac.png  (Portfolio AC accrual rate over time (legend: agent number and talent))
+- experiments/variable_market_validation/cli_smoke\mean_review_effort_vs_ac.png  (Running mean peer review effort vs total academic capital (labeled by agent number))
+- experiments/variable_market_validation/cli_smoke\mean_review_effort.png  (Running mean effort of completed peer reviews over time)
+- experiments/variable_market_validation/cli_smoke\agent_group_comparison.png  (Mean capital and review outcomes by agent type)
+- experiments/variable_market_validation/cli_smoke\overview.png  (overview)
+- experiments/variable_market_validation/cli_smoke\review_benefit.png  (Reviewer vs author benefit (good vs bad faith); author_net<0 = exploited)
+- experiments/variable_market_validation/cli_smoke\review_surplus_aggregate.png  (System-wide review surplus and split between authors and reviewers)
+- experiments/variable_market_validation/cli_smoke\review_surplus_by_period.png  (Mean per-review author/reviewer surplus by time bin (not cumulative; shows if bad-faith trades turn profitable as prices fall))
+- experiments/variable_market_validation/cli_smoke\ac_source.png  (Academic capital generated by writing vs peer review, overall and by agent type)
+- experiments/variable_market_validation/cli_smoke\system_aggregates.png  (Total/mean/max capital with the inequality (Gini) index)
+- experiments/variable_market_validation/cli_smoke\review_behavior.png  (Cumulative good- vs bad-faith reviews and paper count over time)
+- experiments/variable_market_validation/cli_smoke\accepted_review_price_binned.png  (Mean agreed review share per 10-timestep bin (one dot per bin))
+- experiments/variable_market_validation/cli_smoke\review_faith_by_share_price.png  (Good vs bad faith review percentage and counts by agreed share price)
+- experiments/variable_market_validation/cli_smoke\market_pricing_dynamics.png  (Review share pricing over timesteps: fair-market baseline, scarcity, pressure, and claim prices)
+- experiments/variable_market_validation/cli_smoke\marketplace_activity.png  (Papers on market, listings/claims, and cumulative reviews completed)
+- experiments/variable_market_validation/cli_smoke\paper_quality_vs_ac.png  (Paper quality vs accrued capital (reviewed or not))
+- experiments/variable_market_validation/cli_smoke\paper_quality_vs_citations.png  (Paper quality vs citations received (reviewed or not))
+- experiments/variable_market_validation/cli_smoke\paper_quality_vs_review_faith.png  (Paper quality vs good/bad-faith review effort and counts)
+- experiments/variable_market_validation/cli_smoke\writing_effort_vs_rate.png  (Writing effort invested vs base accrual rate (asymptote))
+- experiments/variable_market_validation/cli_smoke\paper_writing_effort_over_time.png  (Paper-writing effort at publication over time)
+- experiments/variable_market_validation/cli_smoke\review_reputation.png  (Reviewer reputation (share-weighted accrual rate per review) over time)
+- experiments/variable_market_validation/cli_smoke\reputation_vs_ac.png  (Final academic capital vs peer-review reputation (by agent type))
+- experiments/variable_market_validation/cli_smoke\reputation_vs_review_ac.png  (Peer-review AC held vs reputation (by agent type))
+- experiments/variable_market_validation/cli_smoke\talent_vs_final_ac.png  (Final academic capital vs intrinsic talent (by agent type))
+- experiments/variable_market_validation/cli_smoke\talent_vs_review_ac.png  (Peer-review AC held vs intrinsic talent (by agent type))
+- experiments/variable_market_validation/cli_smoke\action_mix.png  (What every agent did each timestep (stacked bars))
+- experiments/variable_market_validation/cli_smoke\choice_breakdown.png  (Agent decisions (write / review / finish))
+- experiments/variable_market_validation/cli_smoke\review_effort_histogram.png  (Completed peer reviews by effort level)
+- experiments/variable_market_validation/cli_smoke\review_effort_scatter.png  (Each completed review: timestep vs effort invested)
+- experiments/variable_market_validation/cli_smoke\review_reward_curve.png  (Review accrual bump E = F(T) for the active curve (sigmoid/log/jump) and threshold)
+- experiments/variable_market_validation/cli_smoke\writing_effort_distribution.png  (Total paper-writing effort by agent)
+- experiments/variable_market_validation/cli_smoke\paper_writing_effort_distribution.png  (Writing effort per paper (frequency))
+- experiments/variable_market_validation/cli_smoke\paper_ac.png  (Accrued capital per paper over time)
+- experiments/variable_market_validation/cli_smoke\marketplace_0_100.png  (Marketplace supply zoom: timesteps 0�C100)
+- experiments/variable_market_validation/cli_smoke\marketplace_200_300.png  (Marketplace supply zoom: timesteps 200�C300)
+- experiments/variable_market_validation/cli_smoke\marketplace_600_700.png  (Marketplace supply zoom: timesteps 600�C700)
+- experiments/variable_market_validation/cli_smoke\marketplace_1800_1900.png  (Marketplace supply zoom: timesteps 1800�C1900)
+
+View the summary chart at: C:\Users\26840\.codex\worktrees\ac-review-market\Agent-Simulation-Environment\experiments\variable_market_validation\cli_smoke\summary.png
+
+Not archived to the gallery (--no-archive).

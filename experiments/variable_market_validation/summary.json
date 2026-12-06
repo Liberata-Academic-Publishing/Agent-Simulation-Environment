@@ -1,0 +1,12 @@
+{
+  "cases": 12,
+  "seed_replay": "passed",
+  "checked_timesteps": 2400,
+  "adaptive_quotes_observed": true,
+  "fixed_control_stable": true,
+  "focused_tests_passed": 83,
+  "new_variable_tests": 18,
+  "cli_overrides_verified": true,
+  "full_regression_failures": 21,
+  "new_regression_failures": 0
+}

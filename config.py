@@ -47,6 +47,16 @@ class SimConfig:
     market_share_tick: float = 0.0001
     market_default_ask_share: float = 0.005
     market_author_max_share: float = 0.05
+    market_quote_policy: str = "adaptive"  # "fixed" | "adaptive"
+    market_ask_min_share: float = 0.0001
+    market_ask_max_share: float = 0.05
+    market_ask_increase_ticks: int = 1
+    market_ask_decrease_ticks: int = 1
+    market_budget_policy: str = "adaptive"  # "static" | "adaptive"
+    market_author_initial_share: float = 0.01
+    market_budget_increase_ticks: int = 1
+    market_budget_decrease_ticks: int = 1
+    market_release_policy: str = "budget"  # "always" | "budget"
 
     # --- Initial papers --------------------------------------------------
     # Papers seeded before timestep 1 (bootstraps review material). Set

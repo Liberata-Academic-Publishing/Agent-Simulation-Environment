@@ -41,7 +41,8 @@ def run_case(label, seed=11, population='mixed', paradigm='continuous',
     for p in papers:
         p.list_on_market(0)
     Agent.all_papers = papers
-    config = replace(SIM, market_candidate_limit=candidates, market_author_max_share=budget)
+    config = replace(SIM, market_candidate_limit=candidates, market_author_max_share=budget,
+        market_quote_policy='fixed', market_budget_policy='static', market_release_policy='always')
     history = History(track_papers=False)
     env = Environment(agents=agents, papers=papers, history=history,
         review_paradigm=paradigm, market_mechanism=mechanism, market_config=config,
